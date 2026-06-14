@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Liceth: Mi Bella Barranquillera</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #581c87 70%, #ff7e5f 100%);
+            color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px 120px 20px; /* Margen extra inferior */
+        }
+
+        .time-slot {
+            display: none !important;
+        }
+
+        /* --- BOTÓN FLOTANTE PREMIUM --- */
+        .floating-play-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #fbbf24, #ec4899);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.5), 0 0 20px rgba(251, 191, 36, 0.3);
+            z-index: 9999;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .floating-play-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(236, 72, 153, 0.7), 0 0 30px rgba(251, 191, 36, 0.5);
+        }
+
+        /* Luces de Neón */
+        .neon-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.25) 0%, rgba(0,0,0,0) 70%);
+            top: 5%; left: 5%; border-radius: 50%; z-index: 1; filter: blur(50px);
+            animation: floatGlow 6s ease-in-out infinite alternate;
+        }
+
+        .neon-glow-2 {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(254, 180, 123, 0.25) 0%, rgba(0,0,0,0) 70%);
+            bottom: 5%; right: 5%; border-radius: 50%; z-index: 1; filter: blur(60px);
+            animation: floatGlow 9s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 750px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid #fbbf24;
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(251, 191, 36, 0.15), inset 0 0 25px rgba(255, 255, 255, 0.05);
+            animation: fadeIn 1.2s ease-out;
+            margin-bottom: 40px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.2rem;
+            color: #fbbf24;
+            text-shadow: 0 0 12px rgba(251, 191, 36, 0.7), 0 0 25px rgba(244, 114, 182, 0.4);
+            margin-bottom: 2px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #f472b6;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 20px 0 30px 0;
+            text-shadow: 0 0 8px rgba(244, 114, 182, 0.5);
+            font-weight: 600;
+        }
+
+        .content-body { font-size: 1.15rem; line-height: 1.8; color: #f1f5f9; font-weight: 300; }
+        .stanza { margin-bottom: 30px; }
+
+        .line {
+            margin-bottom: 8px;
+            transition: all 0.35s ease;
+            opacity: 0.35;
+            transform: scale(0.98);
+            display: block;
+        }
+
+        .line.active {
+            opacity: 1 !important;
+            color: #ffffff !important;
+            transform: scale(1.05) translateY(-2px);
+            text-shadow: 0 0 15px #ffffff, 0 0 25px #fbbf24, 0 0 35px #ec4899;
+            font-weight: 600;
+        }
+
+        .spoken-word {
+            font-style: italic; color: #fbd561; font-size: 1.05rem; background: rgba(251, 191, 36, 0.08);
+            padding: 20px; border-radius: 15px; border-left: 4px solid #fbbf24; margin-bottom: 30px; text-align: left; line-height: 1.7;
+        }
+
+        .highlight-pink { color: #f472b6; font-weight: 600; }
+        .highlight-blue { color: #38bdf8; font-weight: 600; }
+        .highlight-gold { color: #fbbf24; font-weight: 600; }
+
+        .chorus-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+            padding: 25px; border-radius: 20px; border: 1px dashed #fbbf24; box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
+        }
+
+        .divider { display: flex; justify-content: center; align-items: center; margin: 35px 0; }
+        .divider-line { height: 1px; width: 100px; background: linear-gradient(90deg, transparent, #fbbf24, transparent); }
+        .divider-icon { color: #f472b6; margin: 0 15px; font-size: 1.3rem; animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.25); opacity: 1; text-shadow: 0 0 15px #fbbf24; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        /* --- CONTENEDOR ESPECTACULAR DE FIRMA ROMÁNTICA --- */
+        .love-signature-block {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(251, 191, 36, 0.05) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            opacity: 0.2;
+            transform: scale(0.95);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Clase interactiva que dispara el motor de animación final */
+        .love-signature-block.active-final {
+            opacity: 1 !important;
+            transform: scale(1.03);
+            border-color: #fbbf24;
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.4), 0 0 40px rgba(236, 72, 153, 0.3);
+            animation: neonPulse 3s infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            0% { text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px #ec4899; }
+            100% { text-shadow: 0 0 15px rgba(255,255,255,1), 0 0 30px #fbbf24; }
+        }
+
+        .love-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.6rem;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .love-author {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: #38bdf8;
+            text-transform: uppercase;
+        }
+
+        .particle { position: absolute; pointer-events: none; z-index: 2; top: -25px; animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+            10% { opacity: 0.9; }
+            95% { opacity: 0.9; }
+            100% { transform: translateY(105vh) rotate(360deg) scale(1.3); opacity: 0; }
+        }
+
+        .footer-badge { margin-top: 30px; font-size: 0.95rem; color: #cbd5e1; letter-spacing: 2px; text-align: center; font-weight: 600; }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 3.4rem; }
+            .main-card { padding: 35px 20px; }
+            .love-title { font-size: 2.8rem; }
+            .floating-play-btn { width: 60px; height: 60px; bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO AUTOMÁTICO VINCULADO -->
+    <audio id="vallenatoAudio" preload="auto">
+        <source src="Mi_bella_Barranquillera.mp3" type="audio/mpeg">
+        <source src="Mi_bella_Barranquillera.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- BOTÓN FLOTANTE INTERACTIVO -->
+    <button class="floating-play-btn" id="masterPlayBtn" onclick="startParrandaPlay()">▶️</button>
+
+    <div class="neon-glow"></div>
+    <div class="neon-glow-2"></div>
+
+    <div class="main-container">
+
+        <!-- BLOQUE 1: EL POEMA -->
+        <div class="main-card">
+            <h1>Liceth</h1>
+            <h2>Luz de mi Vida y Dueña de mi Canto</h2>
+            <div class="section-title">✨ Tu Poema ✨</div>
+
+            <div class="content-body">
+                <div class="stanza">
+                    <p>Tu sonrisa, <span class="highlight-pink">Liceth</span>, es un rayo de sol,</p>
+                    <p>la música alegre que enciende mi pecho,</p>
+                    <p>no importa la distancia ni el mudo crisol,</p>
+                    <p>pues de este gran amor ya se firmó el derecho.</p>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">🦋</div><div class="divider-line"></div>
+                </div>
+
+                <div class="stanza">
+                    <p>Adoro tu espacio, tu luz, tu misterio,</p>
+                    <p>respeto el silencio que hoy quieres guardar,</p>
+                    <p>pero mi alma te grita con todo el imperio,</p>
+                    <p>que nací en esta vida para amarte y cantar.</p>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">❤️</div><div class="divider-line"></div>
+                </div>
+
+                <div class="stanza">
+                    <p>Miremos al frente, que el cielo es dorado,</p>
+                    <p>el viento del norte ya trae la fragancia,</p>
+                    <p>aquí está tu hombre cantando entusiasmado,</p>
+                    <p>rompiendo con versos cualquier arrogancia.</p>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">✨</div><div class="divider-line"></div>
+                </div>
+
+                <div class="stanza" style="margin-bottom: 0;">
+                    <p class="highlight-gold" style="font-size: 1.35rem; font-weight: 600;">¡Sonríe, mi Barranquillera, que el mundo te espera,</p>
+                    <p class="highlight-gold" style="font-size: 1.35rem; font-weight: 600;">con el alma encendida y la vida entera!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOQUE 2: LA CANCIÓN VALLENATA SINCRONIZADA -->
+        <div class="main-card" id="song-section-start">
+            <h2>Vallenato Nueva Ola</h2>
+            <div class="section-title">🪗 ¡Sabor, Fiesta y Aliento! 🪗</div>
+
+            <div class="content-body" style="text-align: center;">
+                
+                <div class="spoken-word line class-vallenato" id="line-0" data-time="0">
+                    <strong>[Hablado con sabrosura caribeña]:</strong><br>
+                    «¡Ay, Liceth, mi linda barranquillera! ¡Mi mujer preciosa! Quita cualquier mala cara y regálame una sonrisa, que la vida es bella y Dios es bueno. ¡Los que te amamos estamos aquí para ti, listos pa' tirar pase! ¡Que el mundo sepa quién eres tú! ¡Vámonos de fiesta, mi reina!»
+                </div>
+
+                <!-- Verso I -->
+                <div class="stanza" data-stanza-id="Verso I">
+                    <p class="highlight-blue" style="text-transform:uppercase; font-size:0.9rem; letter-spacing:2px; margin-bottom: 10px;">🎤 Verso I</p>
+                    <div class="line class-vallenato" id="line-1" data-time="31.93"><span>Mírame a los ojos, mi reina consentida,</span></div>
+                    <div class="line class-vallenato" id="line-2" data-time="34.86"><span>que hoy venimos a cantar y a celebrar la vida.</span></div>
+                    <div class="line class-vallenato" id="line-3" data-time="43.96"><span>Tú eres la alegría de este negro que te adora,</span></div>
+                    <div class="line class-vallenato" id="line-4" data-time="47.06"><span>la mujer más bella que en mi corazón impera.</span></div>
+                    <div class="line class-vallenato" id="line-5" data-time="50.83"><span>Deja que el acordeón te robe los dolores,</span></div>
+                    <div class="line class-vallenato" id="line-6" data-time="53.86"><span>que tu camino lo voy a llenar de flores.</span></div>
+                    <div class="line class-vallenato" id="line-7" data-time="56.87"><span>¡Aquí tienes a tu hombre firme en la jugada,</span></div>
+                    <div class="line class-vallenato" id="line-8" data-time="59.79"><span>para hacerte feliz en cada madrugada!</span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">🪗</div><div class="divider-line"></div>
+                </div>
+
+                <!-- CORO - PRIMERA VEZ -->
+                <div class="stanza chorus-box" data-stanza-id="Primer Coro">
+                    <p class="highlight-pink" style="text-transform:uppercase; font-size:1rem; letter-spacing:2px; font-weight:700; margin-bottom:15px;">💥 CORO (¡Bien arriba y bailable!)</p>
+                    <div class="line class-vallenato" id="line-9" data-time="63.99"><span><strong>¡Ay, vamos a bailar, mi linda barranquillera,</strong></span></div>
+                    <div class="line class-vallenato" id="line-10" data-time="67.04"><span><strong>que el mundo sepa que eres valiente y guerrera!</strong></span></div>
+                    <div class="line class-vallenato" id="line-11" data-time="70.34"><span><strong>¡Que eres puro amor, que eres mi esperanza,</strong></span></div>
+                    <div class="line class-vallenato" id="line-12" data-time="73.42"><span><strong>y que contigo la vida se llena de bonanza!</strong></span></div>
+                    <div class="line class-vallenato" id="line-13" data-time="77.14"><span><strong>¡Los que te amamos estamos firmes para ti,</strong></span></div>
+                    <div class="line class-vallenato" id="line-14" data-time="80.16"><span><strong>pa' verte dichosa y verte sonreír!</strong></span></div>
+                    <div class="line class-vallenato" id="line-15" data-time="83.16"><span><strong>¡Mueve los hombros, mi mujer preciosa,</strong></span></div>
+                    <div class="line class-vallenato" id="line-16" data-time="85.78"><span><strong>que la vida a tu lado es la cosa más hermosa!</strong></span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">🎵</div><div class="divider-line"></div>
+                </div>
+
+                <!-- Verso II -->
+                <div class="stanza" data-stanza-id="Verso II">
+                    <p class="highlight-blue" style="text-transform:uppercase; font-size:0.9rem; letter-spacing:2px; margin-bottom: 10px;">🎤 Verso II</p>
+                    <div class="line class-vallenato" id="line-17" data-time="94.96"><span>Tú tienes el fuego de la gente de tu tierra,</span></div>
+                    <div class="line class-vallenato" id="line-18" data-time="98.06"><span>esa fuerza linda que a la alegría se aferra.</span></div>
+                    <div class="line class-vallenato" id="line-19" data-time="107.15"><span>Por eso no quiero ver ninguna retirada,</span></div>
+                    <div class="line class-vallenato" id="line-20" data-time="110.21"><span>vamos a gozar, mi costeña adorada.</span></div>
+                    <div class="line class-vallenato" id="line-21" data-time="114.08"><span>Cada paso que des yo lo doy contigo,</span></div>
+                    <div class="line class-vallenato" id="line-22" data-time="116.95"><span>soy tu novio, tu amor, tu más fiel amigo.</span></div>
+                    <div class="line class-vallenato" id="line-23" data-time="119.87"><span>¡Olvídate del resto, que el sol está brillando,</span></div>
+                    <div class="line class-vallenato" id="line-24" data-time="122.77"><span>y esta fiesta contigo apenas va empezando!</span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">✨</div><div class="divider-line"></div>
+                </div>
+
+                <!-- Verso III -->
+                <div class="stanza" data-stanza-id="Verso III">
+                    <p class="highlight-blue" style="text-transform:uppercase; font-size:0.9rem; letter-spacing:2px; margin-bottom: 10px;">🎤 Verso III</p>
+                    <div class="line class-vallenato" id="line-25" data-time="126.29"><span>¡Ay! Levanta los brazos, mi linda costeña,</span></div>
+                    <div class="line class-vallenato" id="line-26" data-time="129.15"><span>que de esta parranda tú eres la dueña.</span></div>
+                    <div class="line class-vallenato" id="line-27" data-time="131.33"><span>La música suena, el tambor va llamando,</span></div>
+                    <div class="line class-vallenato" id="line-28" data-time="134.41"><span>y los que te amamos te estamos cuidando.</span></div>
+                    <div class="line class-vallenato" id="line-29" data-time="137.44"><span>Con esa sonrisa que al mundo enamora,</span></div>
+                    <div class="line class-vallenato" id="line-30" data-time="140.48"><span>tú dejas rodar las tristezas ahora.</span></div>
+                    <div class="line class-vallenato" id="line-31" data-time="143.51"><span>¡Tú vales un mapa, mi joya sagrada,</span></div>
+                    <div class="line class-vallenato" id="line-32" data-time="146.55"><span>y con este negro serás adorada!</span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">👒</div><div class="divider-line"></div>
+                </div>
+
+                <!-- CORO - SEGUNDA VEZ -->
+                <div class="stanza chorus-box" data-stanza-id="Segundo Coro">
+                    <p class="highlight-pink" style="text-transform:uppercase; font-size:1rem; letter-spacing:2px; font-weight:700; margin-bottom:15px;">💥 CORO (¡Bien arriba y bailable!)</p>
+                    <div class="line class-vallenato" id="line-33" data-time="150.03"><span><strong>¡Ay, vamos a bailar, mi linda barranquillera,</strong></span></div>
+                    <div class="line class-vallenato" id="line-34" data-time="152.91"><span><strong>que el mundo sepa que eres valiente y guerrera!</strong></span></div>
+                    <div class="line class-vallenato" id="line-35" data-time="156.23"><span><strong>¡Que eres puro amor, que eres mi esperanza,</strong></span></div>
+                    <div class="line class-vallenato" id="line-36" data-time="159.25"><span><strong>y que contigo la vida se llena de bonanza!</strong></span></div>
+                    <div class="line class-vallenato" id="line-37" data-time="163.03"><span><strong>¡Los que te amamos estamos firmes para ti,</strong></span></div>
+                    <div class="line class-vallenato" id="line-38" data-time="165.57"><span><strong>pa' verte dichosa y verte sonreír!</strong></span></div>
+                    <div class="line class-vallenato" id="line-39" data-time="168.56"><span><strong>¡Mueve los hombros, mi mujer preciosa,</strong></span></div>
+                    <div class="line class-vallenato" id="line-40" data-time="171.49"><span><strong>que la vida a tu lado es la cosa más hermosa!</strong></span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">☀️</div><div class="divider-line"></div>
+                </div>
+
+                <!-- Verso IV -->
+                <div class="stanza" data-stanza-id="Verso IV">
+                    <p class="highlight-blue" style="text-transform:uppercase; font-size:0.9rem; letter-spacing:2px; margin-bottom: 10px;">🎤 Verso IV</p>
+                    <div class="line class-vallenato" id="line-41" data-time="188.24"><span>Que el Guatapurí se mueva con el mar,</span></div>
+                    <div class="line class-vallenato" id="line-42" data-time="191.18"><span>porque a tu lado yo quiero bailar.</span></div>
+                    <div class="line class-vallenato" id="line-43" data-time="194.27"><span>No importa la lluvia, no importa el viento,</span></div>
+                    <div class="line class-vallenato" id="line-44" data-time="197.34"><span>si aquí nos sobra todo el sentimiento.</span></div>
+                    <div class="line class-vallenato" id="line-45" data-time="200.70"><span>Guerrera de luz, mi sol de esperanza,</span></div>
+                    <div class="line class-vallenato" id="line-46" data-time="203.67"><span>mira cómo el pueblo contigo hoy avanza.</span></div>
+                    <div class="line class-vallenato" id="line-47" data-time="206.70"><span>¡Tú tienes la fuerza que borra los males,</span></div>
+                    <div class="line class-vallenato" id="line-48" data-time="209.64"><span>y en todo el Caribe no hay otras iguales!</span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">🪗</div><div class="divider-line"></div>
+                </div>
+
+                <!-- Verso V -->
+                <div class="stanza" data-stanza-id="Verso V">
+                    <p class="highlight-blue" style="text-transform:uppercase; font-size:0.9rem; letter-spacing:2px; margin-bottom: 10px;">🎤 Verso V</p>
+                    <div class="line class-vallenato" id="line-49" data-time="224.80"><span>La vida es hermosa, la vida es un canto,</span></div>
+                    <div class="line class-vallenato" id="line-50" data-time="227.87"><span>y más si te tengo a ti que amo tanto.</span></div>
+                    <div class="line class-vallenato" id="line-51" data-time="230.81"><span>Así que, mi flaca, sacude los pies,</span></div>
+                    <div class="line class-vallenato" id="line-52" data-time="233.78"><span>que el mundo se entere de cómo esto es.</span></div>
+                    <div class="line class-vallenato" id="line-53" data-time="237.19"><span>Firme como roca yo soy tu bastión,</span></div>
+                    <div class="line class-vallenato" id="line-54" data-time="239.94"><span>el hombre que vive por tu corazón.</span></div>
+                    <div class="line class-vallenato" id="line-55" data-time="242.96"><span>¡Vámonos de rumba, mi reina preciosa,</span></div>
+                    <div class="line class-vallenato" id="line-56" data-time="246.02"><span>que la noche entera se puso sabrosa!</span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">🔥</div><div class="divider-line"></div>
+                </div>
+
+                <!-- CORO - REPETICIÓN -->
+                <div class="stanza chorus-box" data-stanza-id="Tercer Coro">
+                    <p class="highlight-pink" style="text-transform:uppercase; font-size:1rem; letter-spacing:2px; font-weight:700; margin-bottom:15px;">💥 REPETICIÓN DEL CORO (¡A romper el pecho!)</p>
+                    <div class="line class-vallenato" id="line-57" data-time="250.27"><span><strong>¡Ay, vamos a bailar, mi linda barranquillera,</strong></span></div>
+                    <div class="line class-vallenato" id="line-58" data-time="253.19"><span><strong>que el mundo sepa que eres valiente y guerrera!</strong></span></div>
+                    <div class="line class-vallenato" id="line-59" data-time="256.50"><span><strong>¡Que eres puro amor, que eres mi esperanza,</strong></span></div>
+                    <div class="line class-vallenato" id="line-60" data-time="259.36"><span><strong>y que contigo la vida se llena de bonanza!</strong></span></div>
+                    <div class="line class-vallenato" id="line-61" data-time="263.32"><span><strong>¡Los que te amamos estamos firmes para ti,</strong></span></div>
+                    <div class="line class-vallenato" id="line-62" data-time="265.95"><span><strong>pa' verte dichosa y verte sonreír!</strong></span></div>
+                    <div class="line class-vallenato" id="line-63" data-time="269.06"><span><strong>¡Mueve los hombros, mi mujer preciosa,</strong></span></div>
+                    <div class="line class-vallenato" id="line-64" data-time="271.81"><span><strong>que la vida a tu lado es la cosa más hermosa!</strong></span></div>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div><div class="divider-icon">🔥</div><div class="divider-line"></div>
+                </div>
+
+                <!-- El Pase de la Victoria -->
+                <div class="stanza" data-stanza-id="El Pase de la Victoria">
+                    <p class="highlight-gold" style="text-transform:uppercase; font-size:0.9rem; letter-spacing:2px; margin-bottom: 10px;">🔥 El Pase de la Victoria</p>
+                    <div class="line class-vallenato" id="line-65" data-time="287.99"><span>«¡Gózate la vida, mi reina adorada!</span></div>
+                    <div class="line class-vallenato" id="line-66" data-time="290.99"><span>¡Que aquí tienes a tu hombre que no te cambia por nada!</span></div>
+                    <div class="line class-vallenato" id="line-67" data-time="294.02"><span>¡Eres mi guerrera, mi sol, mi fortuna,</span></div>
+                    <div class="line class-vallenato" id="line-68" data-time="296.88"><span>como mi barranquillera no hay ninguna!</span></div>
+                    <div class="line class-vallenato" id="line-69" data-time="300.74"><span>¡Arriba los corazones, arriba la fe,</span></div>
+                    <div class="line class-vallenato" id="line-70" data-time="303.92"><span>que lo mejor de la historia está por verse!»</span></div>
+                </div>
+
+                <!-- --- BLOQUE DE FIRMA ESPECTACULAR MEJORADA --- -->
+                <div class="love-signature-block" id="finalLoveBlock" data-time="310.00">
+                    <div class="love-title">¡Te Amo, mi vida! ❤️</div>
+                    <div class="love-author">— Tu eterno enamorado</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <div class="footer-badge">
+                ☀️ LICETH: ¡AMOR, FUERZA Y FE EN CADA AMANECER! ☀️
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const audio = document.getElementById('vallenatoAudio');
+        const vallenatoLines = document.querySelectorAll('.line.class-vallenato');
+        const masterBtn = document.getElementById('masterPlayBtn');
+        const songSection = document.getElementById('song-section-start');
+        const finalLoveBlock = document.getElementById('finalLoveBlock');
+
+        function startParrandaPlay() {
+            if (audio.paused) {
+                audio.play();
+                createBurst();
+                masterBtn.textContent = "⏸️";
+                songSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                audio.pause();
+                masterBtn.textContent = "▶️";
+            }
+        }
+
+        // Sincronizador de Tiempos
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+            let currentActiveIdx = -1;
+
+            // Evaluar líneas de texto
+            vallenatoLines.forEach((line, index) => {
+                const targetTime = parseFloat(line.getAttribute('data-time'));
+                if (currentTime >= targetTime) { currentActiveIdx = index; }
+            });
+
+            vallenatoLines.forEach((line, index) => {
+                if (index === currentActiveIdx) {
+                    if (!line.classList.contains('active')) {
+                        line.classList.add('active');
+                        line.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                } else { line.classList.remove('active'); }
+            });
+
+            // DISPARADOR DE LA TARJETA ROMÁNTICA FINAL (05:10)
+            const finalTriggerTime = parseFloat(finalLoveBlock.getAttribute('data-time'));
+            if (currentTime >= finalTriggerTime) {
+                if (!finalLoveBlock.classList.contains('active-final')) {
+                    vallenatoLines.forEach(l => l.classList.remove('active')); // Limpiar líneas previas
+                    finalLoveBlock.classList.add('active-final');
+                    finalLoveBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    createBurst(); // Lanzar lluvia festiva de celebración
+                }
+            } else {
+                finalLoveBlock.classList.remove('active-final');
+            }
+        });
+
+        // Partículas
+        const particles = [
+            { text: '❤️', color: '#f472b6' }, { text: '🦋', color: '#fbbf24' }, 
+            { text: '✨', color: '#38bdf8' }, { text: '🪗', color: '#fbbf24' }, 
+            { text: '💪', color: '#34d399' }, { text: '🎵', color: '#c084fc' }, { text: '☀️', color: '#f59e0b' }  
+        ];
+
+        function createParticle(isBurst = false, xPos = null) {
+            const particleEl = document.createElement('div');
+            particleEl.classList.add('particle');
+            const type = particles[Math.floor(Math.random() * particles.length)];
+            particleEl.innerText = type.text;
+            const size = Math.random() * 12 + 16; 
+            particleEl.style.fontSize = `${size}px`;
+            
+            if (xPos !== null) { particleEl.style.left = `${xPos}px`; } 
+            else { particleEl.style.left = `${Math.random() * 100}vw`; }
+            
+            const duration = isBurst ? (Math.random() * 2 + 1.5) : (Math.random() * 5 + 4); 
+            particleEl.style.animationDuration = `${duration}s`;
+            if (!isBurst) { particleEl.style.animationDelay = `${Math.random() * 4}s`; }
+            
+            particleEl.style.textShadow = `0 0 10px ${type.color}`;
+            particleEl.style.filter = `drop-shadow(0 2px 5px ${type.color})`;
+            document.body.appendChild(particleEl);
+            setTimeout(() => { particleEl.remove(); }, duration * 1000);
+        }
+
+        function startRain() {
+            for (let i = 0; i < 35; i++) { createParticle(false); }
+            setInterval(() => { createParticle(false); }, 450);
+        }
+
+        function createBurst() {
+            for (let i = 0; i < 55; i++) {
+                const randomX = Math.random() * window.innerWidth;
+                createParticle(true, randomX);
+            }
+        }
+        window.onload = startRain;
+    </script>
+</body>
+</html>
